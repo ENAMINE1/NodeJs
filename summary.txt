@@ -1,0 +1,10 @@
+Here, in 
+
+fs.readFile('hello.txt', 'utf-8', (err, data) => {
+    if (err) throw err;
+    console.log(data + "async read");
+});
+
+the callback is run in the main loop so it will run when the main thread is free 
+
+Since the sleep is synchronous so even if the result of the readFile is ready it is not printed because the sleep stalled the thread continuously and the thread was only free after 5 seconds
