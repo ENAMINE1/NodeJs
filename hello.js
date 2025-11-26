@@ -2,20 +2,30 @@ import fs from 'fs';
 import os from 'os';
 
 fs.writeFileSync('hello.txt', 'Hello, World!');
-console.log("File written successfully");
 const output = fs.readFileSync('hello.txt', 'utf-8');
-console.log(output + "sync  read");
+console.log(output + " -> sync  read");
 
 
-function sleep(milliseconds) {
-    const start = Date.now();
-    while (Date.now() - start < milliseconds);
+function sleep(ms) {
+  return new Promise((resolve, reject) => {
+    // run resolve callback function after ms milliseconds
+    setTimeout(() => {
+        resolve("done");
+    }, ms);
+  });
 }
 
-fs.readFile('hello.txt', 'utf-8', (err, data) => {
-    if (err) throw err;
-    console.log(data + "async read");
+let p = sleep(5000).then((result) => {
+    console.log("Sleep for 5 seconds " + result);
 });
 
-sleep(50000);
-console.log("This is printed after 5 seconds of sleep time.");
+console.log(p);
+
+fs.readFile('hello.txt', 'utf-8', async (err, data) => {
+    await new Promise((resolve, reject) => {
+        if (err) throw err;
+    console.log(data + " -> async read");
+    });
+});
+
+console.log("This is printed instantly before because sleep is now asynchronous.");
